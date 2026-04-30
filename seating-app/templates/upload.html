@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Seating Arrangement System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        .formats {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .box {
+            flex: 1;
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 6px;
+            text-align: center;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 15px;
+            display: block;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #28a745;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #218838;
+        }
+
+        .note {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Exam Seating Arrangement System</h2>
+
+    <!-- FORMAT INFO -->
+    <div class="formats">
+        <div class="box">
+            <h3>🧑‍🎓 Students Excel Format</h3>
+            <table>
+                <tr>
+                    <th>roll_no</th>
+                    <th>name</th>
+                    <th>branch</th>
+                    <th>subject</th>
+                </tr>
+            </table>
+        </div>
+
+        <div class="box">
+            <h3>🏫 Rooms Excel Format</h3>
+            <table>
+                <tr>
+                    <th>room_no</th>
+                    <th>no_of_seats</th>
+                    <th>no_of_columns</th>
+                </tr>
+            </table>
+           
+        </div>
+    </div>
+
+    <!-- UPLOAD FORM -->
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <label>Upload Students Excel (.xlsx)</label>
+        <input type="file" name="students" required>
+
+        <label>Upload Rooms Excel (.xlsx)</label>
+        <input type="file" name="rooms" required>
+
+        <button type="submit">Generate Seating Plan</button>
+    </form>
+
+    <div class="note">
+        📌 <b>Instructions:</b><br>
+        • Only <b>.xlsx</b> files allowed<br>
+        • Column names must be exactly same as shown above<br>
+        • Seating plan will be shown before download<br>
+        • Rows are auto-calculated using seats & columns
+    </div>
+
+    <div class="footer">
+        Exam Seating Arrangement System
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seating Error</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .error-box {
+            background: white;
+            padding: 30px;
+            width: 420px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .error-box h2 {
+            color: #dc3545;
+            margin-bottom: 15px;
+        }
+
+        .error-box p {
+            font-size: 15px;
+            color: #333;
+            margin: 8px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="error-box">
+    <h2>❌ Not Enough Seats</h2>
+
+    <p><b>Total Students:</b> {{ total_students }}</p>
+    <p><b>Total Seats Available:</b> {{ total_seats }}</p>
+
+    <p>Please add more rooms or increase seats.</p>
+
+    <a href="/" class="btn">⬅ Go Back</a>
+</div>
+
+</body>
+</html>

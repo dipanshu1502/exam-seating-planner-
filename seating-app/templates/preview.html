@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seating Plan Preview</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f8; padding: 20px; }
+        table { border-collapse: collapse; width: 100%; background: white; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+        th { background: #007bff; color: white; }
+        .btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: green;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Seating Plan Preview</h2>
+
+<table>
+    <tr>
+        <th>Room No</th>
+        <th>Seat ID</th>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Branch</th>
+        <th>Subject</th>
+    </tr>
+
+    {% for row in tables %}
+    <tr>
+        <td>{{ row['Room No'] }}</td>
+        <td>{{ row['Seat ID'] }}</td>
+        <td>{{ row['Roll No'] }}</td>
+        <td>{{ row['Name'] }}</td>
+        <td>{{ row['Branch'] }}</td>
+        <td>{{ row['Subject'] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/download" class="btn">Download Seating Plan (Excel)</a>
+
+</body>
+</html>
